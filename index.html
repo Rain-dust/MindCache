@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>想法库</title>
+    <link rel="stylesheet" href="styles.css?v=20260528-couplet1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">I</div>
+          <div>
+            <h1>想法库</h1>
+            <p id="todayLabel"></p>
+          </div>
+        </div>
+
+        <div class="principles" aria-label="核心价值">
+          <span>一念起，万念生；</span>
+          <span>落成字，便成灯。</span>
+        </div>
+
+        <label class="search-box">
+          <span data-icon="search" aria-hidden="true"></span>
+          <input id="searchInput" type="search" placeholder="搜索想法或标签" autocomplete="off" />
+        </label>
+
+        <nav class="view-tabs" aria-label="视图">
+          <a class="view-tab is-active" data-view="spark" href="#board">
+            <span data-icon="sparkles" aria-hidden="true"></span>
+            灵光
+          </a>
+          <a class="view-tab" data-view="grow" href="#archiveView">
+            <span data-icon="archive" aria-hidden="true"></span>
+            归档
+          </a>
+          <a class="view-tab" data-view="project" href="#trashView">
+            <span data-icon="trash-2" aria-hidden="true"></span>
+            废案
+          </a>
+          <a class="view-tab" data-view="stats" href="#statsView">
+            <span data-icon="bar-chart-3" aria-hidden="true"></span>
+            档案
+          </a>
+        </nav>
+
+        <div class="stat-grid" aria-label="统计">
+          <div class="stat-tile">
+            <span id="statTotal">0</span>
+            <small>总数</small>
+          </div>
+          <div class="stat-tile">
+            <span id="statGrowing">0</span>
+            <small>归档</small>
+          </div>
+          <div class="stat-tile">
+            <span id="statProjects">0</span>
+            <small>废案</small>
+          </div>
+          <div class="stat-tile">
+            <span id="statStars">0</span>
+            <small>星标</small>
+          </div>
+        </div>
+
+      </aside>
+
+      <main id="board" class="workspace" tabindex="-1">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">想法</p>
+            <h2 id="viewTitle">灵光</h2>
+          </div>
+        </header>
+
+        <section class="lab-panel" aria-label="常用工具">
+          <div class="toolbelt-head">
+            <h2>常用工具</h2>
+          </div>
+
+          <section class="lab-section">
+            <div class="section-heading">
+              <h2>组合想法</h2>
+              <button id="copyComboButton" class="icon-btn subtle" type="button" title="复制组合提示">
+                <span data-icon="copy" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div id="comboCard" class="combo-card"></div>
+          </section>
+
+          <section class="lab-section">
+            <h2>今日回看</h2>
+            <div id="dailySeeds" class="daily-list"></div>
+          </section>
+        </section>
+
+        <section id="archiveView" class="archive-view" aria-label="归档"></section>
+
+        <section id="statsView" class="stats-view" aria-label="灵感档案"></section>
+
+        <section id="trashView" class="trash-view" aria-label="废案"></section>
+
+        <section class="composer-panel" aria-label="新增想法">
+          <form id="ideaForm" class="composer-form">
+            <input type="hidden" name="status" value="spark" />
+            <div class="composer-main">
+              <input id="ideaTitle" name="title" type="text" placeholder="标题（可选）" autocomplete="off" />
+              <textarea id="ideaBody" name="body" rows="4" placeholder="先记下来，不需要整理"></textarea>
+            </div>
+
+            <div class="composer-controls">
+              <label class="field-line">
+                <span>标签</span>
+                <input id="ideaTags" name="tags" type="text" placeholder="逗号分隔" autocomplete="off" />
+              </label>
+
+              <label class="field-line energy-line">
+                <span>优先级</span>
+                <input id="ideaEnergy" name="energy" type="range" min="1" max="5" value="3" />
+              </label>
+
+              <fieldset class="color-field">
+                <legend>颜色</legend>
+                <label style="--swatch: #ff7a59">
+                  <input type="radio" name="color" value="coral" checked />
+                  <span></span>
+                </label>
+                <label style="--swatch: #f4bd50">
+                  <input type="radio" name="color" value="gold" />
+                  <span></span>
+                </label>
+                <label style="--swatch: #2fbf9f">
+                  <input type="radio" name="color" value="mint" />
+                  <span></span>
+                </label>
+                <label style="--swatch: #5795ff">
+                  <input type="radio" name="color" value="blue" />
+                  <span></span>
+                </label>
+                <label style="--swatch: #9d72ff">
+                  <input type="radio" name="color" value="violet" />
+                  <span></span>
+                </label>
+              </fieldset>
+
+              <button class="primary-action" type="submit">
+                <span data-icon="plus" aria-hidden="true"></span>
+                保存想法
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="board-toolbar">
+          <div class="sort-group" role="group" aria-label="排序">
+            <button class="sort-button is-active" data-sort="updated" type="button">最近</button>
+            <button class="sort-button" data-sort="energy" type="button">优先级</button>
+            <button class="sort-button" data-sort="created" type="button">创建</button>
+          </div>
+          <p id="resultCount"></p>
+        </section>
+
+        <section id="ideaBoard" class="idea-board" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <dialog id="editDialog" class="edit-dialog">
+      <form id="editForm" method="dialog">
+        <div class="dialog-head">
+          <h2>编辑想法</h2>
+          <button class="icon-btn subtle" value="cancel" type="submit" title="关闭">
+            <span data-icon="x" aria-hidden="true"></span>
+          </button>
+        </div>
+        <input id="editTitle" name="title" type="text" placeholder="标题（可选）" autocomplete="off" />
+        <textarea id="editBody" name="body" rows="7" placeholder="正文"></textarea>
+        <label class="field-line">
+          <span>标签</span>
+          <input id="editTags" name="tags" type="text" autocomplete="off" />
+        </label>
+        <label class="field-line energy-line">
+          <span>优先级</span>
+          <input id="editEnergy" name="energy" type="range" min="1" max="5" />
+        </label>
+        <div class="dialog-actions">
+          <button id="saveEditButton" class="primary-action" value="default" type="submit">
+            <span data-icon="save" aria-hidden="true"></span>
+            保存
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js?v=20260528-couplet1"></script>
+  </body>
+</html>
